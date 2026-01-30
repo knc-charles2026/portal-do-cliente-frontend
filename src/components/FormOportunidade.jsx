@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import axios from "axios";
+import api from "../services/api";
 import InputMask from "react-input-mask";
 import CurrencyInput from "react-currency-input-field";
 import ListItem from "@mui/material/ListItem";
@@ -154,8 +154,8 @@ const handleImportarXLSX = async (e) => {
   formData.append("file", file);
 
   try {
-    const response = await axios.post(
-      "http://localhost:8000/oportunidades/importar-xlsx/",
+    const response = await api.post(
+      "/oportunidades/importar-xlsx/",
       formData,
       {
         headers: { "Content-Type": "multipart/form-data" },
@@ -213,7 +213,7 @@ const handleImportarXLSX = async (e) => {
       };
 
       if (modo === "create") {
-        await axios.post("http://localhost:8000/oportunidades/", payload);
+        await api.post("/oportunidades/", payload);
         setSnackbarMessage("Registro salvo com sucesso!");
         setSnackbarSeverity("success");
         setSnackbarOpen(true);
@@ -227,7 +227,7 @@ const handleImportarXLSX = async (e) => {
           return;
         }
 
-        await axios.put(`http://localhost:8000/oportunidades/${id}/`, payload);
+        await api.put(`/oportunidades/${id}`, payload);
         setSnackbarMessage("Registro atualizado com sucesso!");
         setSnackbarSeverity("success");
         setSnackbarOpen(true);
@@ -547,14 +547,12 @@ const handleImportarXLSX = async (e) => {
 ) : field.name === "faixas_valores" ? (
   
   <input
-      name={field.name}
-    value={formData[field.name] || ""}
-    className="border rounded p-2 w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 col-span-2"
-    placeholder="De Faixa: até Faixa:"
-    onValueChange={(value, name) =>
-      handleChange({ target: { name, value } })
-    }
-  />
+  name={field.name}
+  value={formData[field.name] || ""}
+  onChange={handleChange}
+  className="border rounded p-2 w-1/2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+  placeholder="De Faixa: até Faixa:"
+ />
   
 ) : field.name === "qtde" ? (
   <input

@@ -14,10 +14,7 @@ export default function KyraChat() {
     setInput("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/home/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: input }),
+      const response = await get("/home/chat"),
       });
 
       const data = await response.json();

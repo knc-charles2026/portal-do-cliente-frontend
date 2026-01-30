@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import axios from "axios";
+import api from "../services/api";
 import logoMarca from "../assets/knc-logo.png";
 import { DataGrid, GridToolbarContainer, GridToolbarExport } from "@mui/x-data-grid";
 import { ptBR } from "@mui/x-data-grid/locales";
@@ -109,7 +109,7 @@ const handleCloseDeleteModal = () => {
 // Confirma exclusão
 const handleConfirmDelete = async () => {
   try {
-    await axios.delete(`http://localhost:8000/oportunidades/${deleteId}`);
+    await api.delete(`/oportunidades/${deleteId}`);
     setSnackbarMessage("Registro excluído com sucesso!");
     setSnackbarOpen(true);
     fetchOportunidades(); // Atualiza grid
@@ -131,7 +131,7 @@ const handleEdit = (row) => {
 const handleDelete = async (id) => {
   if (window.confirm("Deseja realmente excluir esta oportunidade?")) {
     try {
-      await axios.delete(`http://localhost:8000/oportunidades/${id}`);
+      await api.delete(`/oportunidades/${id}`);
       fetchData(); // recarrega lista após delete
     } catch (err) {
       console.error(err);
@@ -146,7 +146,7 @@ const handleDelete = async (id) => {
 
   const fetchOportunidades = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/oportunidades/');
+      const response = await api.get('/oportunidades/');
       setOportunidades(response.data);
       setErroOportunidades(null);
     } catch (error) {
@@ -385,8 +385,8 @@ useEffect(() => {
           onClick={async (e) => {
             e.stopPropagation();
             try {
-              await axios.post(
-                `http://localhost:8000/oportunidades/${params.row.id}/duplicar`
+              await api.post(
+                `/oportunidades/${params.row.id}/duplicar`
               );
               fetchOportunidades();
               setSnackbarMessage("Registro duplicado com sucesso!");
@@ -653,9 +653,9 @@ useEffect(() => {
         }}
         onSalvar={async () => {
           try {
-            if (modoForm === "create") await axios.post("http://localhost:8000/oportunidades/", formData);
-            if (modoForm === "update") await axios.put(`http://localhost:8000/oportunidades/${registroSelecionado?.id}/`, formData);
-            if (modoForm === "delete") await axios.delete(`http://localhost:8000/oportunidades/${registroSelecionado?.id}/`);
+            if (modoForm === "create") await api.post("/oportunidades/", formData);
+            if (modoForm === "update") await api.put(`/oportunidades/${registroSelecionado?.id}/`, formData);
+            if (modoForm === "delete") await api.delete(`/oportunidades/${registroSelecionado?.id}/`);
             setModo("list");
             setModoForm(null);
             setRegistroSelecionado(null);

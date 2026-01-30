@@ -109,7 +109,7 @@ const handleCloseDeleteModal = () => {
 // Confirma exclusão
 const handleConfirmDelete = async () => {
   try {
-    await axios.delete(`http://localhost:8000/oportunidades/${deleteId}`);
+    await del("`http://localhost:8001/oportunidades/${deleteId}`");
     setSnackbarMessage("Registro excluído com sucesso!");
     setSnackbarOpen(true);
     fetchOportunidades(); // Atualiza grid
@@ -131,7 +131,7 @@ const handleEdit = (row) => {
 const handleDelete = async (id) => {
   if (window.confirm("Deseja realmente excluir esta oportunidade?")) {
     try {
-      await axios.delete(`http://localhost:8000/oportunidades/${id}`);
+      await del("`http://localhost:8001/oportunidades/${id}`");
       fetchData(); // recarrega lista após delete
     } catch (err) {
       console.error(err);
@@ -146,7 +146,7 @@ const handleDelete = async (id) => {
 
   const fetchOportunidades = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/oportunidades/');
+      const response = await get("/oportunidades/");
       setOportunidades(response.data);
       setErroOportunidades(null);
     } catch (error) {
@@ -385,9 +385,7 @@ useEffect(() => {
           onClick={async (e) => {
             e.stopPropagation();
             try {
-              await axios.post(
-                `http://localhost:8000/oportunidades/${params.row.id}/duplicar`
-              );
+              await post("`http://localhost:8001/oportunidades/${params.row.id}/duplicar`");
               fetchOportunidades();
               setSnackbarMessage("Registro duplicado com sucesso!");
               setSnackbarOpen(true); // ✅ ativa Snackbar
@@ -492,7 +490,6 @@ useEffect(() => {
 
   return (
     <div className={`${temaEscuro ? "bg-gray-900 text-white" : "bg-white text-black"} min-h-screen flex`}>
-      
       {/* Drawer */}
       <Drawer
         variant="permanent"
@@ -589,9 +586,7 @@ useEffect(() => {
         </ListItem>
         </List>
       </Drawer>
-
       {/* Conteúdo */}
-  
       <Box sx={{ flexGrow: 1, mt: "48px" }}>
         {/* Navbar */}
         <AppBar position="fixed" elevation={0} sx={{ backgroundColor: "#1e293b", borderTop: "none", zIndex: (theme) => theme.zIndex.drawer}}>
@@ -653,9 +648,9 @@ useEffect(() => {
         }}
         onSalvar={async () => {
           try {
-            if (modoForm === "create") await axios.post("http://localhost:8000/oportunidades/", formData);
-            if (modoForm === "update") await axios.put(`http://localhost:8000/oportunidades/${registroSelecionado?.id}/`, formData);
-            if (modoForm === "delete") await axios.delete(`http://localhost:8000/oportunidades/${registroSelecionado?.id}/`);
+            if (modoForm === "create") await post("/oportunidades/", formData);
+            if (modoForm === "update") await put("`http://localhost:8001/oportunidades/${registroSelecionado?.id}/`", formData);
+            if (modoForm === "delete") await del("`http://localhost:8001/oportunidades/${registroSelecionado?.id}/`");
             setModo("list");
             setModoForm(null);
             setRegistroSelecionado(null);
@@ -783,28 +778,23 @@ useEffect(() => {
       </Box> 
   
     </Box>
-
-
-
-<Dialog open={openDeleteModal} onClose={handleCloseDeleteModal}>
-  <DialogTitle>Confirmar Exclusão</DialogTitle>
-      <Divider></Divider>
-  <DialogContent sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-    <WarningAmberOutlined color="error" sx={{ fontSize: 40 }} />
-    <Typography>Tem certeza que deseja excluir este registro?</Typography>
-  </DialogContent>
-      <Divider></Divider>
-  <DialogActions>
-    <Button onClick={handleCloseDeleteModal} color="error" variant="contained">
-      Não
-    </Button>
-    <Button onClick={handleConfirmDelete} color="primary" variant="contained">
-      Sim
-    </Button>
-  </DialogActions>
-</Dialog>
-
-
+      <Dialog open={openDeleteModal} onClose={handleCloseDeleteModal}>
+        <DialogTitle>Confirmar Exclusão</DialogTitle>
+            <Divider></Divider>
+        <DialogContent sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <WarningAmberOutlined color="error" sx={{ fontSize: 40 }} />
+          <Typography>Tem certeza que deseja excluir este registro?</Typography>
+        </DialogContent>
+            <Divider></Divider>
+        <DialogActions>
+          <Button onClick={handleCloseDeleteModal} color="error" variant="contained">
+            Não
+          </Button>
+          <Button onClick={handleConfirmDelete} color="primary" variant="contained">
+            Sim
+          </Button>
+        </DialogActions>
+      </Dialog>
       {/* Snackbar de sucesso - Exibe o Alert estilizado que auto oculta após o tempo determinado*/}
       <Snackbar open={snackbarOpen} autoHideDuration={3000} onClose={handleSnackbarClose}>
         <Alert onClose={handleSnackbarClose} severity="success" sx={{ width: '100%' }}>

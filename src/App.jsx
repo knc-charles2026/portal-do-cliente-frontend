@@ -1,10 +1,16 @@
 // frontend/src/App.jsx
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
 import LoginPage from "./components/LoginPage";
 import Home from "./components/Home";
 import CadastroOportunidades from "./components/CadastroOportunidades";
-import PrivateRoute from "./components/PrivateRoute"; 
+import PrivateRoute from "./components/PrivateRoute";
 
 function App() {
   const [autenticado, setAutenticado] = useState(false);
@@ -12,7 +18,9 @@ function App() {
   // Mantém o login mesmo após atualizar a página
   useEffect(() => {
     const usuarioLogado = localStorage.getItem("usuario");
-    if (usuarioLogado) setAutenticado(true);
+    if (usuarioLogado) {
+      setAutenticado(true);
+    }
   }, []);
 
   const handleLogout = () => {
@@ -21,7 +29,7 @@ function App() {
   };
 
   return (
-    <Router>
+    <Router basename="/portal-do-cliente">
       <Routes>
         {/* Página de login */}
         <Route
@@ -45,9 +53,9 @@ function App() {
           }
         />
 
-        {/* Cadastro de oportunidades protegido, somente usuário logado */}
+        {/* Cadastro de oportunidades protegido */}
         <Route
-          path="/registros"             // Path atribuído no Home.jsx
+          path="/registros"
           element={
             <PrivateRoute autenticado={autenticado}>
               <CadastroOportunidades onLogout={handleLogout} />
@@ -55,10 +63,12 @@ function App() {
           }
         />
 
-        {/* Redirecionamento de qualquer rota desconhecida */}
+        {/* Fallback para rotas inexistentes */}
         <Route
           path="*"
-          element={<Navigate to={autenticado ? "/home" : "/"} replace />}
+          element={
+            <Navigate to={autenticado ? "/home" : "/"} replace />
+          }
         />
       </Routes>
     </Router>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 import {
   Box,
   Typography,
@@ -82,7 +82,7 @@ export default function FormRenovacao({ open, onClose, rowData, fetchOportunidad
         data_alteracao: new Date().toISOString(),
       };
 
-      await axios.post("http://localhost:8000/oportunidades/", novoRegistro);
+      await api.post("/oportunidades/", novoRegistro);
 
       setSnackbar({ open: true, message: "Renovação criada com sucesso!", severity: "success" });
 
